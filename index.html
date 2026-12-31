@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK tax year calculator for Vinted, eBay and Etsy sales (6 April to 5 April)</title>
+<meta name="claude:search" content="A free browser tool for UK people who sell on sites such as Vinted, eBay or Etsy. Paste sales with dates, open a CSV, or type quarterly totals, and it adds them up by UK tax year (6 April to 5 April) with an animated machine that drops each sale into its tax-year box, then a receipt with bars against the trading allowance. Lilac and orange parcel theme. Also called a tax-year calculator for online sellers.">
+<meta name="description" content="Free UK tax year calculator for online sellers. Paste your Vinted, eBay or Etsy sales and see the total for each tax year (6 April to 5 April) next to the £1,000 trading allowance. Nothing is uploaded.">
+<link rel="canonical" href="https://4oryourbusiness-coder.github.io/taxyear-converter/">
+<meta property="og:type" content="website"><meta property="og:title" content="Vinted, eBay or Etsy sales by UK tax year: free calculator"><meta property="og:description" content="Platforms count January to December. The tax year starts on 6 April. Paste your sales and get the right totals. Free, nothing uploaded."><meta property="og:url" content="https://4oryourbusiness-coder.github.io/taxyear-converter/"><meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160c2e);--ink:light-dark(#21104a,#f3eeff);--soft:light-dark(#5a4d7c,#b9add9);--line:light-dark(#d9d0f2,#3d2e66);
+--hero:light-dark(#b9a8ff,#3a2486);--card:light-dark(#fff,#22153f);--tint:light-dark(#f1edff,#22153f);--go:#d4300f;--link:light-dark(#4a22c9,#c4b5ff);--warn:light-dark(#fff0d9,#43290f);--warnink:light-dark(#6b3300,#ffd29a);--bad:light-dark(#b3200a,#ff9f8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:auto}h1,h2,h3,summary,.brand,.big{font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Nunito","Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:800;text-wrap:balance}h3{font-size:20px;margin:0 0 6px;font-weight:800}
+p{margin:0}a{color:var(--link)}.lead{font-size:19px;max-width:34em}.muted{color:var(--soft);font-size:15px}
+.hero{background:var(--hero);position:relative;overflow:hidden;padding-top:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(24px,4vw,52px)}.brand{font-weight:800;font-size:18px;text-decoration:none;color:inherit}
+.top nav{display:flex;gap:22px}.top nav a{color:inherit;font-weight:600;text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.art{width:100%;height:auto;display:block}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+button,.btn{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;min-height:48px;padding:13px 20px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.primary{background:var(--go);color:#fff;border:2px solid var(--go)}.primary:hover{background:#b3260a;border-color:#b3260a}
+.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}.ghost:hover{background:light-dark(#ffffff80,#ffffff14)}
+.sm{min-height:44px;padding:9px 14px;font-size:15px;border-width:1.5px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}.hero :focus-visible{outline-color:var(--ink)}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:16px}.ticks li{display:flex;gap:8px;align-items:center}.ticks svg{width:20px;flex:none}
+.tape{height:22px;background:repeating-linear-gradient(115deg,#ff9d4d 0 26px,#21104a 26px 34px,#ff9d4d 34px 60px,#fff 60px 68px)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+.tabs{display:flex;gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:18px}.tab{flex:1;justify-content:center;text-align:center;border:0;background:transparent;color:var(--ink);font-size:16px;min-height:46px;padding:8px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 5px}
+textarea,input[type=number],select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.45}
+textarea{min-height:190px;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--link)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;align-items:end}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.err{color:var(--bad);font-weight:600;margin-top:10px}.err:empty{display:none}
+.slip{background:var(--hero);border-radius:20px;padding:clamp(16px,3vw,34px) clamp(10px,2.6vw,30px)}
+#out,.empty{background:var(--card);padding:24px clamp(14px,2.4vw,26px) 34px;--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+#out h2{font-size:24px;outline-offset:4px}.empty{display:none}#out[hidden]+.empty{display:block}
+.info{font-size:15px;color:var(--soft);margin-bottom:12px}.note{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--soft);text-align:left;font-weight:600}th,td{padding:10px 8px 10px 0;border-bottom:2px dotted var(--line);vertical-align:top;font-size:16px}.n{text-align:right}
+.yr,.yr tbody{display:block}.yr tr:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.yr tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0;border-bottom:2px dotted var(--line)}
+.yr td{border:0;padding:0}.yr td:nth-child(1){font:800 20px/1.3 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}.yr td:nth-child(1) .muted{display:block;font:400 15px/1.4 system-ui,sans-serif}
+.yr td:nth-child(3){grid-area:1/2;font:800 26px/1.15 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}.yr td:nth-child(2){grid-area:2/2;color:var(--soft);font-size:15px}.yr td:nth-child(2)::before{content:"Sales: "}.yr td:nth-child(1){grid-area:1/1/3/2}.yr td:nth-child(4){grid-column:1/-1;margin-top:8px}
+.bar{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-bottom:7px}.bar i{display:block;height:100%;background:var(--link)}.bar .over{background:repeating-linear-gradient(115deg,#e8541c 0 10px,#ff9d4d 10px 16px)}
+.gap{display:block;font-size:15px;color:var(--soft)}.mon{margin-top:14px}.mon summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.mon summary::before{content:"+";width:1.2em}.mon[open] summary::before{content:"\2212"}.mon ul{list-style:none;margin:0;padding:0}.mon li{display:grid;grid-template-columns:76px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:15px;padding:3px 0;font-variant-numeric:tabular-nums}.mon .nil{color:var(--soft)}.mon li span:last-child{text-align:right}.mon li i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.mon li b{display:block;height:100%;border-radius:6px;background:var(--link)}
+.pill{font-weight:700;font-size:15px}.pill.warn{color:var(--bad)}.scroll{overflow-x:auto}code.sk{display:block;font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.why{background:var(--tint)}.line{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));margin-top:10px;border-radius:14px;overflow:hidden}
+.track{position:relative;height:64px;margin:8px 0 22px;display:flex;gap:4px}.track b{display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:clamp(13px,1.7vw,18px);text-align:center;line-height:1.2;padding:4px}
+.cal b{background:var(--card);border:2px solid var(--line)}.tax b{background:var(--ink);color:var(--bg)}.tax b.x{background:#ff9d4d;color:#21104a}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}.steps .big{font-size:20px;font-weight:800;display:block;margin-bottom:4px}
+details{border-bottom:2px dotted var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;min-height:44px}details p{margin:0 0 14px;max-width:66ch}
+.set summary{font-size:16px}.set{margin-top:18px;border:0}
+.end{background:#21104a;color:#fff}.end a{color:#d8ccff}.end p{max-width:66ch;font-size:15px}.end p+p{margin-top:10px}
+.lt{transform:translateX(-9px)}.rt{transform:translateX(13px)}.cut{opacity:0}
+.machine{color:#fff;background:#21104a;border-radius:16px;padding:14px 14px 0;margin-bottom:18px;overflow:hidden}
+.machine p{font-size:15px;font-weight:600;min-height:24px}.floor{position:relative;height:216px;margin-top:8px}
+.belt{position:absolute;left:0;right:0;top:44px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6a5b96 0 14px,#8f80bd 14px 28px)}
+.bins{position:absolute;inset:92px 0 0;display:flex;gap:10px}.bin{flex:1;background:#38236e;border-radius:12px 12px 0 0;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 6px;text-align:center}
+.bin b{font-size:16px;line-height:1.2}.bin span{font-size:14px;color:#d8ccff}
+.pc{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:4px;background:linear-gradient(90deg,#0000 9px,#fff 9px 15px,#0000 15px),var(--c)}
+@media(prefers-reduced-motion:no-preference){.lt{animation:lt 2.6s both}.rt{animation:rt 2.6s both}.cut{animation:cut 2.6s both}.sc{animation:sc 2.6s ease-in-out both}
+@keyframes lt{0%,58%{transform:none}72%,to{transform:translateX(-9px)}}@keyframes rt{0%,58%{transform:none}72%,to{transform:translateX(13px)}}@keyframes cut{0%,55%{opacity:1}62%,to{opacity:0}}
+@keyframes sc{0%,12%{transform:none}22%{transform:translateY(60px) rotate(-1.4deg)}32%{transform:translateY(130px) rotate(1.4deg)}44%{transform:translateY(205px) rotate(-1.4deg)}56%{transform:translateY(270px)}90%,to{transform:none}}
+.go .belt{animation:belt .5s linear infinite}@keyframes belt{to{background-position:28px 0}}}
+[hidden]{display:none!important}
+@media(max-width:820px){.split,.tool{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.top nav a:first-child{display:none}.art{max-width:460px;margin:auto}}
+@media(max-width:480px){.acts .btn,.acts button{width:100%;justify-content:center}.top nav{gap:16px}.top nav a,.brand{white-space:nowrap;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "UK tax year calculator for online sellers", "url": "https://4oryourbusiness-coder.github.io/taxyear-converter/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "inLanguage": "en-GB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does being reported to HMRC mean I owe tax?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. In December 2024 HMRC said there are no tax changes for people selling unwanted items online (opens in a new tab), although platforms now share sales data with HMRC. Whether you owe tax depends on your own circumstances. HMRC said that people who trade or provide services online may still need to register for Self Assessment."}}, {"@type": "Question", "name": "Is selling my old clothes trading?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK says that if you sell unwanted personal items and none is worth more than £6,000, it is unlikely you will need to tell HMRC about this income or pay tax, no matter how many items you sell. That does not cover every situation. HMRC has its own guidance and a \"Check now\" tool (opens in a new tab)."}}, {"@type": "Question", "name": "What is the trading allowance?", "acceptedAnswer": {"@type": "Answer", "text": "An allowance of £1,000 for each tax year (6 April to 5 April). GOV.UK says it applies to your combined income from selling goods, providing services and creating online content, and that you need to tell HMRC if that total is more than £1,000. Include money from other places yourself: this page cannot see it. A GOV.UK policy paper of 28 October 2026 (opens in a new tab) says the allowance and the Self Assessment reporting threshold for trading income rise to £3,000 from 6 April 2027 (the 2027/28 tax year). This page uses £3,000 for 2027/28 onwards. Until then, £1,000 applies."}}, {"@type": "Question", "name": "Is the 30-sales rule the same as the allowance?", "acceptedAnswer": {"@type": "Answer", "text": "No. Platforms report sellers to HMRC using their own calendar-year rule (around 30 sales or about €2,000). That is a reporting rule for platforms, not the point where you owe tax or must file a return. The allowance is a separate test, counted per tax year. See the GOV.UK guidance (opens in a new tab) for the exact wording."}}, {"@type": "Question", "name": "Which tax year do my January to December Vinted or eBay sales fall into?", "acceptedAnswer": {"@type": "Answer", "text": "Each sale belongs to the tax year that contains its date. Sales from 1 January to 5 April 2026 are in 2025/26, and sales from 6 April to 31 December 2026 are in 2026/27. A calendar-year report from a platform therefore usually covers parts of two tax years. Paste your dated sales into the converter above and it splits them for you."}}, {"@type": "Question", "name": "When do I need to register for Self Assessment and file by?", "acceptedAnswer": {"@type": "Answer", "text": "If your trading income is over the allowance, you need to register for Self Assessment. The HMRC side hustle pages (opens in a new tab) say to register by 5 October after the tax year in which you went over. For the 2025/26 tax year the online return and any payment are due by 31 January 2027, according to GOV.UK (opens in a new tab). Check both pages for your own situation. This is general information, not tax advice."}}, {"@type": "Question", "name": "Why does this page use tax years?", "acceptedAnswer": {"@type": "Answer", "text": "Platforms often give you figures by calendar year (January to December). The allowance is counted by tax year, which runs from 6 April to 5 April. The two do not line up, so the figures have to be converted. That is all this page does."}}]}]}</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<div class="top"><a class="brand" href="#top" id="top">Tax-year converter</a><nav aria-label="Page"><a href="#tool">Converter</a><a href="#why">How it works</a><a href="#faq">Questions</a></nav></div>
+<div class="split"><div>
+<h1>Add up your Vinted, eBay and Etsy sales by UK tax year</h1>
+<p class="lead">Vinted, eBay and Etsy often count January to December. The tax year starts on 6 April. Paste your sales and get the right totals.</p>
+<p class="muted" style="margin-top:10px"><strong>Doing a 2025/26 return?</strong> The online deadline is 31 January 2027 (<a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" target="_blank" rel="noopener">GOV.UK deadlines (opens in a new tab)</a>).</p>
+<div class="acts"><a class="btn primary" href="#tool">Add up my sales</a><button class="ghost" id="tryit" type="button">Show me an example</button></div>
+<ul class="ticks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#21104a"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#21104a"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No sign-up</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#21104a"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Your sales stay in your browser</li></ul>
+</div><svg class="art" viewBox="0 0 540 430" role="img" aria-label="A parcel wrapped in tape marked with the months January to December. A cut line falls just after the start of April, at 6 April, where the new tax year begins.">
+<ellipse cx="280" cy="398" rx="235" ry="20" fill="#21104a" opacity=".22"/>
+<defs><clipPath id="L"><path d="M0 0H176V430H0Z"/></clipPath><clipPath id="R"><path d="M176 0H540V430H176Z"/></clipPath><g id="box"><path d="M60 130L120 70H500L470 130Z" fill="#ffc48f"/><path d="M470 130L500 70V330L470 392Z" fill="#c96a22"/><rect x="60" y="130" width="410" height="262" rx="4" fill="#ff9d4d"/>
+<path d="M250 130L290 70H330L292 130Z" fill="#fff" opacity=".55"/>
+<rect x="60" y="205" width="410" height="50" fill="#fff"/><g font-family="system-ui,sans-serif" font-weight="800" font-size="21" fill="#21104a"><text x="92" y="238" text-anchor="middle">J</text><text x="124" y="238" text-anchor="middle">F</text><text x="155" y="238" text-anchor="middle">M</text><text x="186" y="238" text-anchor="middle">A</text><text x="218" y="238" text-anchor="middle">M</text><text x="250" y="238" text-anchor="middle">J</text><text x="281" y="238" text-anchor="middle">J</text><text x="312" y="238" text-anchor="middle">A</text><text x="344" y="238" text-anchor="middle">S</text><text x="376" y="238" text-anchor="middle">O</text><text x="407" y="238" text-anchor="middle">N</text><text x="438" y="238" text-anchor="middle">D</text></g>
+<rect x="60" y="205" width="107" height="50" fill="#21104a" opacity=".16"/>
+<g transform="rotate(-3 325 325)"><rect x="196" y="282" width="256" height="88" rx="8" fill="#a4511a" opacity=".5" transform="translate(5 6)"/><rect x="196" y="282" width="256" height="88" rx="8" fill="#fff"/><g font-family="system-ui,sans-serif" fill="#21104a"><text x="214" y="320" font-size="27" font-weight="800">6 April</text><text x="214" y="350" font-size="21">new tax year starts</text></g></g>
+<g fill="#21104a"><path d="M84 300h5v50h-5zM93 300h2v50h-2zM99 300h8v50h-8zM111 300h3v50h-3zM118 300h2v50h-2zM124 300h6v50h-6zM134 300h3v50h-3zM141 300h7v50h-7z"/></g></g></defs><g class="lt"><g clip-path="url(#L)"><use href="#box"/></g></g><g class="rt"><g clip-path="url(#R)"><use href="#box"/></g></g><path class="cut" d="M176 112V392" stroke="#d4300f" stroke-width="5" stroke-dasharray="11 8"/><g class="sc"><g fill="none" stroke="#21104a" stroke-width="7"><circle cx="160" cy="28" r="15"/><circle cx="194" cy="28" r="15"/></g><path d="M166 42L184 108M188 42L170 108" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M166 42L184 108M188 42L170 108" stroke="#6a5b96" stroke-width="5" stroke-linecap="round"/></g></svg></div></div></header>
+<div class="tape" aria-hidden="true"></div>
+<main>
+<section class="band" id="tool"><div class="in">
+<h2>Add up your sales</h2>
+<p class="muted" style="max-width:66ch"><b>This only adds up numbers. It does not decide whether you owe tax or are trading.</b> General information, not tax advice.</p>
+<div class="tool"><div>
+<div class="tabs" role="tablist" aria-label="How to enter your sales"><button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">List of sales</button><button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">Quarterly totals</button></div>
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<label for="sales">One sale per line: date, then amount</label>
+<textarea id="sales" spellcheck="false" placeholder="14/03/2026, 18.50&#10;02/04/2026, 42.00"></textarea>
+<div class="actions"><button class="primary" id="go1" type="button">Work out my totals</button><button class="ghost sm" id="mine" type="button">Clear and add mine</button><button class="ghost sm" id="pick" type="button">Open a CSV file</button><button id="ex1" type="button" hidden>Example</button><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden aria-label="CSV file of sales"></div>
+<p class="err" id="err1" role="alert"></p><p class="muted" id="st1" role="status" style="margin-top:8px"></p>
+<div id="cols" hidden style="margin-top:14px"><div class="row"><div><label for="cdate">Date column</label><select id="cdate"></select></div><div><label for="camt">Amount column</label><select id="camt"></select></div></div><p class="muted" style="margin-top:6px">Check these match your data. Use the sale price, not fees or payouts.</p></div>
+<details class="set"><summary>Tips for dates, refunds and payouts</summary><p class="muted">Dates are read day first (14/03/2026) or year first (2026-03-14). Amounts can be like 18.50 or "1,234.50". If your records show refunds, enter them as negative amounts, and check GOV.UK for what counts towards the allowance. A "payout" or "net" column may be lower than your income, so use the sale amount if you have it.</p></details>
+</section>
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<p class="muted" style="margin-bottom:14px">Only have totals for each quarter? The tax year starts five days into April to June, so this gives you a range. It assumes calendar quarters: check your statement.</p>
+<div style="max-width:220px;margin-bottom:14px"><label for="qy">Tax year starting 6 April</label><input type="number" id="qy" value="2026" min="2020" max="2100"></div>
+<div class="row"><div><label for="qa">Apr to Jun <span id="ya"></span> (£)</label><input type="number" id="qa" step="0.01" min="0" inputmode="decimal"></div><div><label for="qb">Jul to Sep <span id="yb"></span> (£)</label><input type="number" id="qb" step="0.01" min="0" inputmode="decimal"></div><div><label for="qc">Oct to Dec <span id="yc"></span> (£)</label><input type="number" id="qc" step="0.01" min="0" inputmode="decimal"></div><div><label for="qd">Jan to Mar <span id="yd"></span> (£)</label><input type="number" id="qd" step="0.01" min="0" inputmode="decimal"></div><div><label for="qe">Apr to Jun <span id="ye"></span> (£)</label><input type="number" id="qe" step="0.01" min="0" inputmode="decimal"></div></div>
+<div class="actions"><button class="primary" id="go2" type="button">Work out the range</button><button class="ghost sm" id="ex2" type="button">Fill with an example</button></div>
+<p class="err" id="err2" role="alert"></p><p class="muted" id="st2" role="status" style="margin-top:8px"></p>
+</section>
+<details class="set"><summary>Change the allowance figures</summary><div class="row"><div><label for="allow">Up to 2026/27 (£)</label><input type="number" id="allow" value="1000" min="0" step="1" inputmode="decimal"></div><div><label for="allow2">2027/28 onwards (£)</label><input type="number" id="allow2" value="3000" min="0" step="1" inputmode="decimal"></div></div><p class="muted" style="margin-top:8px">£1,000 is from GOV.UK, read on 19 December 2026. £3,000 from 6 April 2027 is from a GOV.UK policy paper (28 October 2026). It was announced and, as far as we know, was not yet law on 20 December 2026.</p></details>
+</div>
+<div class="slip"><div class="machine" id="mach" hidden aria-hidden="true"><p id="mt"></p><div class="floor" id="floor"><div class="belt"></div><div class="bins" id="bins"></div></div></div><section id="out" hidden aria-labelledby="outh"><h2 id="outh" tabindex="-1">Result</h2><div id="outw"></div><div class="scroll" id="outt"></div><p class="muted" id="outn" style="margin-top:12px"></p><div class="info" id="outc" style="margin-top:10px"></div><div class="actions"><button class="ghost sm" id="copy" type="button">Copy these totals</button><button class="ghost sm" id="copyl" type="button">Copy sorted list for a spreadsheet</button></div><p class="muted" id="copyst" role="status"></p></section>
+<div class="empty"><h3>Your totals will appear here</h3><p class="muted">Add your sales, then press the red button.</p></div></div>
+</div></div></section>
+<section class="band why" id="why"><div class="in">
+<h2>Why the two totals don't match</h2><p class="lead">A calendar year always covers parts of two tax years.</p>
+<div style="margin-top:26px"><b>What a platform may show you</b><div class="track cal"><b style="flex:0 1 50%">January to December 2026</b><b style="flex:0 1 50%">January to December 2027</b></div>
+<b>What the allowance uses</b><div class="track tax"><b class="x" style="flex:0 1 13%">To 5 Apr</b><b style="flex:0 1 50%">2026/27: 6 April to 5 April</b><b class="x" style="flex:0 1 37%">2027/28: from 6 April</b></div></div>
+<div class="steps"><p><span class="big">Get your sales</span>Download or copy your sales history, with the date and price of each sale.</p><p><span class="big">Paste them in</span>The converter puts each sale in the tax year it belongs to.</p><p><span class="big">Compare the total</span>See it next to the allowance, then check GOV.UK for what it means for you.</p></div>
+</div></section>
+<section class="band" id="faq"><div class="in"><h2>Common questions</h2><details><summary>Does being reported to HMRC mean I owe tax?</summary><p>Not by itself. In December 2024 HMRC said there are <a href="https://www.gov.uk/government/news/no-tax-changes-for-online-sellers" target="_blank" rel="noopener noreferrer">no tax changes for people selling unwanted items online (opens in a new tab)</a>, although platforms now share sales data with HMRC. Whether you owe tax depends on your own circumstances. HMRC said that people who trade or provide services online may still need to register for Self Assessment.</p></details>
+    <details><summary>Is selling my old clothes trading?</summary><p>GOV.UK says that if you sell unwanted personal items and none is worth more than £6,000, it is unlikely you will need to tell HMRC about this income or pay tax, no matter how many items you sell. That does not cover every situation. HMRC has its own <a href="https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms" target="_blank" rel="noopener noreferrer">guidance and a "Check now" tool (opens in a new tab)</a>.</p></details>
+    <details><summary>What is the trading allowance?</summary><p>An allowance of £1,000 for each tax year (6 April to 5 April). GOV.UK says it applies to your combined income from selling goods, providing services and creating online content, and that you need to tell HMRC if that total is more than £1,000. Include money from other places yourself: this page cannot see it.</p><p>A <a href="https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance" target="_blank" rel="noopener noreferrer">GOV.UK policy paper of 28 October 2026 (opens in a new tab)</a> says the allowance and the Self Assessment reporting threshold for trading income rise to £3,000 from 6 April 2027 (the 2027/28 tax year). This page uses £3,000 for 2027/28 onwards. Until then, £1,000 applies.</p></details>
+    <details><summary>Is the 30-sales rule the same as the allowance?</summary><p>No. Platforms report sellers to HMRC using their own calendar-year rule (around 30 sales or about €2,000). That is a reporting rule for platforms, not the point where you owe tax or must file a return. The allowance is a separate test, counted per tax year. See the <a href="https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms" target="_blank" rel="noopener noreferrer">GOV.UK guidance (opens in a new tab)</a> for the exact wording.</p></details>
+    <details><summary>Which tax year do my January to December Vinted or eBay sales fall into?</summary><p>Each sale belongs to the tax year that contains its date. Sales from 1 January to 5 April 2026 are in 2025/26, and sales from 6 April to 31 December 2026 are in 2026/27. A calendar-year report from a platform therefore usually covers parts of two tax years. Paste your dated sales into the converter above and it splits them for you.</p></details>
+    <details><summary>When do I need to register for Self Assessment and file by?</summary><p>If your trading income is over the allowance, you need to register for Self Assessment. The <a href="https://taxhelpforhustles.campaign.gov.uk/im-buying-or-making-things-to-sell/" target="_blank" rel="noopener">HMRC side hustle pages (opens in a new tab)</a> say to register by 5 October after the tax year in which you went over. For the 2025/26 tax year the online return and any payment are due by 31 January 2027, according to <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" target="_blank" rel="noopener">GOV.UK (opens in a new tab)</a>. Check both pages for your own situation. This is general information, not tax advice.</p></details>
+    <details><summary>Why does this page use tax years?</summary><p>Platforms often give you figures by calendar year (January to December). The allowance is counted by tax year, which runs from 6 April to 5 April. The two do not line up, so the figures have to be converted. That is all this page does.</p></details>
+    </div></section>
+</main>
+<footer class="band end"><div class="in"><p><b>Check before you act.</b> See the current rules on <a href="https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms" target="_blank" rel="noopener noreferrer">GOV.UK (opens in a new tab)</a>. General information only, not tax advice. Written from GOV.UK pages read on 19 and 20 December 2026.</p><p>This page does not send or store what you enter, and loads nothing from other websites. Your browser may keep what you typed until you close the tab. Built with AI help. Not affiliated with HMRC, Vinted, eBay or Etsy.</p></div></footer>
+<script>
+/*LOGIC-START*/
+function taxYearOf(y, m, d){ return (m > 4 || (m === 4 && d >= 6)) ? y : y - 1; }
+function taxYearLabel(s){ return s + "/" + String((s + 1) % 100).padStart(2, "0"); }
+function pence(x){ return Math.round(x * 100) / 100; }
+function parseDate(t){ // date only: any time part is ignored; day first for 14/03/2026
+  t = String(t).trim().replace(/^"|"$/g, "");
+  var a = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+  var b = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?:[T\s].*)?$/);
+  var y, m, d;
+  if (a){ y = +a[1]; m = +a[2]; d = +a[3]; }
+  else if (b){ d = +b[1]; m = +b[2]; y = +b[3]; }
+  else return null;
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return {y: y, m: m, d: d};
+}
+function parseMoney(t){
+  var s = String(t).replace(/^\s*"|"\s*$/g, "").replace(/GBP/ig, "").replace(/[£\s]/g, "").replace(/\u2212/g, "-");
+  var par = s.match(/^\((.*)\)$/); if (par) s = "-" + par[1];
+  s = s.replace(/^\+/, "");
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
+  else if (s.indexOf(",") > -1 && s.indexOf(".") === -1 && /^-?\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+function splitCsv(line, delim){ // quote-aware: "1,234.50" stays one field
+  var out = [], cur = "", q = false;
+  for (var i = 0; i < line.length; i++){
+    var ch = line[i];
+    if (q){ if (ch === '"'){ if (line[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim){ out.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function pickDelimiter(lines){
+  var best = ",", bestScore = -1;
+  [",", ";", "\t"].forEach(function(dl){
+    var counts = lines.slice(0, 5).map(function(l){ return splitCsv(l, dl).length; });
+    var score = counts[0] > 1 && counts.every(function(c){ return c === counts[0]; }) ? counts[0] : 0;
+    if (score > bestScore){ best = dl; bestScore = score; }
+  });
+  return best;
+}
+function readTable(text){
+  var lines = text.split(/\r?\n/).filter(function(l){ return l.trim() !== ""; });
+  if (!lines.length) return {header: null, rows: [], width: 0};
+  var delim = pickDelimiter(lines);
+  var all = lines.map(function(l){ return splitCsv(l, delim); });
+  var first = all[0];
+  var hasHeader = !first.some(function(c){ return parseDate(c) !== null || parseMoney(c) !== null || /^\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(c); });
+  var width = Math.max.apply(null, all.map(function(r){ return r.length; }));
+  var rows = hasHeader ? all.slice(1) : all;
+  var base = first.length;
+  if (!hasHeader){ var cnt = {}; rows.forEach(function(r){ cnt[r.length] = (cnt[r.length] || 0) + 1; }); base = +Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; })[0]; }
+  var uneven = rows.filter(function(r){ return r.length !== base; }).length;
+  return {header: hasHeader ? first : null, rows: rows, width: width, uneven: uneven};
+}
+function guessColumns(tbl){
+  var n = tbl.width, rows = tbl.rows, h = tbl.header;
+  var dateCol = -1, best = 0;
+  for (var c = 0; c < n; c++){
+    var ok = rows.filter(function(r){ return r[c] !== undefined && parseDate(r[c]) !== null; }).length;
+    if (ok > best){ best = ok; dateCol = c; }
+  }
+  var feeish = /fee|postage|shipping|delivery|commission|charge|tax|vat|refund/i;
+  var prefer = [/^(gross|total|amount|sale\s*amount|sold\s*for|item\s*price|price|sale|value)/i, /net|earn|payout/i];
+  var cands = [];
+  for (var k = 0; k < n; k++){
+    if (k === dateCol) continue;
+    var m = rows.filter(function(r){ return r[k] !== undefined && parseMoney(r[k]) !== null; }).length;
+    if (m && m >= rows.length / 2) cands.push(k);
+  }
+  var nonFee = cands.filter(function(k){ return !(h && feeish.test(h[k] || "")); });
+  if (nonFee.length) cands = nonFee;
+  var amtCol = -1;
+  if (h){
+    prefer.some(function(rx){
+      var f = cands.filter(function(k){ return rx.test(h[k] || ""); });
+      if (f.length){ amtCol = f[0]; return true; }
+      return false;
+    });
+  }
+  if (amtCol < 0 && cands.length) amtCol = cands[cands.length - 1];
+  var dateLike = [];
+  for (var d2 = 0; d2 < n; d2++){
+    var okd = rows.filter(function(r){ return r[d2] !== undefined && parseDate(r[d2]) !== null; }).length;
+    if (okd && okd >= rows.length / 2) dateLike.push(d2);
+  }
+  return {dateCol: dateCol, amtCol: amtCol, dateLike: dateLike};
+}
+function buildSales(tbl, dateCol, amtCol){
+  var rows = [], skipped = [];
+  tbl.rows.forEach(function(r){
+    var dt = r[dateCol] === undefined ? null : parseDate(r[dateCol]);
+    var amt = r[amtCol] === undefined ? null : parseMoney(r[amtCol]);
+    if (!dt || amt === null) skipped.push(r.join(" | "));
+    else rows.push({date: dt, amount: amt});
+  });
+  return {rows: rows, skipped: skipped};
+}
+function totalsByTaxYear(rows){
+  var out = {};
+  rows.forEach(function(r){
+    var k = taxYearOf(r.date.y, r.date.m, r.date.d);
+    if (!out[k]) out[k] = {total: 0, count: 0};
+    out[k].total = pence(out[k].total + r.amount); out[k].count += 1;
+  });
+  return out;
+}
+function allowanceForYear(start, early, later){ return start >= 2027 ? later : early; }
+function position(total, allowance){ return pence(total) > pence(allowance) ? "above" : "atorbelow"; }
+function quarterRange(q){
+  var sure = pence(q.b + q.c + q.d);
+  return {low: sure, high: pence(sure + q.a + q.e), even: pence(sure + q.a * (86 / 91) + q.e * (5 / 91))};
+}
+function rangeSummary(r, allowance){
+  if (pence(r.high) <= pence(allowance)) return "atorbelow";
+  if (pence(r.low) > pence(allowance)) return "above";
+  return "either";
+}
+function ambiguousDates(strings){ // true when every date is day<=12 so a month-first reading would also be valid
+  var nums = strings.map(function(s){ var m = String(s).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{4}/); return m ? [+m[1], +m[2]] : null; }).filter(Boolean);
+  return nums.length > 0 && nums.every(function(p){ return p[0] <= 12 && p[1] <= 12; });
+}
+function looksMonthFirst(strings){ // a "month" above 12 means the file is probably month/day/year
+  return strings.some(function(s){ var m = String(s).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{4}/); return m && +m[2] > 12 && +m[1] <= 12; });
+}
+function byDate(rows){ return rows.slice().sort(function(a, b){ return (a.date.y - b.date.y) || (a.date.m - b.date.m) || (a.date.d - b.date.d); }); }
+function crossedOn(rows, start, allowance){ // date the running total last went above the allowance and stayed there
+  var run = 0, day = null;
+  byDate(rows).forEach(function(x){
+    if (taxYearOf(x.date.y, x.date.m, x.date.d) !== start) return;
+    var was = run > allowance; run = pence(run + x.amount);
+    if (run > allowance){ if (!was) day = x.date; } else day = null;
+  });
+  return day;
+}
+function monthTotals(rows, start){ // 13 slots: April is split at the 5th/6th
+  var t = []; for (var i = 0; i < 13; i++) t.push(0);
+  rows.forEach(function(x){
+    if (taxYearOf(x.date.y, x.date.m, x.date.d) !== start) return;
+    var i = x.date.y === start ? x.date.m - 4 : x.date.m + 8; t[i] = pence(t[i] + x.amount);
+  });
+  return t;
+}
+function sortedList(rows){
+  var run = {}, two = function(n){ return String(n).padStart(2, "0"); };
+  return ["Date\tTax year\tAmount\tTax year total so far"].concat(byDate(rows).map(function(x){
+    var k = taxYearOf(x.date.y, x.date.m, x.date.d); run[k] = pence((run[k] || 0) + x.amount);
+    return [x.date.y + "-" + two(x.date.m) + "-" + two(x.date.d), taxYearLabel(k), x.amount.toFixed(2), run[k].toFixed(2)].join("\t");
+  })).join("\n");
+}
+/*LOGIC-END*/
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var gbp = function(x){ return (x < 0 ? "-" : "") + "£" + Math.abs(x).toLocaleString("en-GB", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var tbl = null, exampleOn = false, quiet = false;
+
+  function num(id){
+    var raw = $(id).value, v = parseFloat(raw);
+    if (raw === "" || !isFinite(v) || v < 0) return null;
+    return v;
+  }
+  function allowances(){ var a = num("allow"), b = num("allow2"); return (a === null || b === null) ? null : {early: a, later: b}; }
+  function allowFor(k, A){ return allowanceForYear(k, A.early, A.later); }
+  function tab(n){
+    [1, 2].forEach(function(i){
+      $("p" + i).hidden = i !== n; $("mach").hidden = true;
+      $("t" + i).setAttribute("aria-selected", i === n ? "true" : "false");
+      $("t" + i).tabIndex = i === n ? 0 : -1;
+    });
+    $("out").hidden = true;
+  }
+  $("t1").onclick = function(){ tab(1); };
+  $("t2").onclick = function(){ tab(2); };
+  ["t1", "t2"].forEach(function(id){
+    $(id).onkeydown = function(e){
+      var n = (e.key === "ArrowRight" || e.key === "ArrowLeft") ? (id === "t1" ? 2 : 1) : (e.key === "Home" ? 1 : (e.key === "End" ? 2 : 0));
+      if (n){ tab(n); $("t" + n).focus(); e.preventDefault(); }
+    };
+  });
+
+  function show(head, tableHtml, note, warnHtml, context){
+    $("outh").textContent = head; $("outt").innerHTML = tableHtml; $("outn").textContent = note || "";
+    $("outw").innerHTML = warnHtml || ""; $("outc").textContent = context;
+    $("out").hidden = false; $("copyst").textContent = ""; if (!quiet){ $("outh").focus({preventScroll: true}); if ($("out").getBoundingClientRect().top > innerHeight * 0.7) document.querySelector(".slip").scrollIntoView({block: "start"}); }
+  }
+  function summaryText(){
+    var lines = [$("outh").textContent];
+    var tb = $("outt").querySelector("table");
+    if (tb) Array.prototype.forEach.call(tb.rows, function(r){
+      lines.push(Array.prototype.map.call(r.cells, function(c){ return c.textContent.replace(/\s+/g, " ").trim(); }).join(" | "));
+    });
+    lines.push($("outn").textContent);
+    lines.push("Made with the free tax-year converter. General information only, not tax advice. Check GOV.UK.");
+    return lines.filter(Boolean).join("\n");
+  }
+  function copyText(txt, done){
+    var no = function(){ $("copyst").textContent = "Your browser blocked copying. Select the table and copy it by hand."; };
+    try { navigator.clipboard.writeText(txt).then(function(){ $("copyst").textContent = done; }, no); } catch (e) { no(); }
+  }
+  $("copy").onclick = function(){ copyText(summaryText(), "Copied. Paste it into your own records."); };
+  $("copyl").onclick = function(){ copyText(sortedList(lastRows), "Copied " + lastRows.length + " sales in date order. Paste into the first cell of a spreadsheet."); };
+  var CONTEXT = "These totals are compared with the allowance. That is a comparison of numbers only: it does not say whether you are trading, whether you owe tax, or whether you need to tell HMRC.";
+  function word(p, al){ var a = "£" + al.toLocaleString("en-GB"); return p === "above" ? '<span class="pill warn">Total is more than ' + a + '</span>' : '<span class="pill">Total is ' + a + ' or less</span>'; }
+
+  function bar(v, al){ var p = al > 0 ? Math.max(0, Math.min(100, v / al * 100)) : 100; return '<span class="bar" aria-hidden="true"><i class="' + (v > al ? "over" : "") + '" style="width:' + p.toFixed(1) + '%"></i></span>'; }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function gap(rows, k, total, al){
+    var c = crossedOn(rows, k, al);
+    return '<span hidden>. </span><span class="gap">' + (c ? "Went above on " + c.d + " " + MON[c.m - 1] + " " + c.y + ", now " + gbp(pence(total - al)) + " over" : gbp(pence(al - total)) + " under " + gbp(al).replace(".00", "")) + "</span>";
+  }
+  function months(rows, keys){
+    return keys.slice(-3).reverse().map(function(k, n){
+      var t = monthTotals(rows, k), top = Math.max.apply(null, t.concat(1));
+      return '<details class="mon"' + (n ? "" : " open") + "><summary>" + taxYearLabel(k) + " month by month</summary><ul>" + t.map(function(v, i){
+        var nm = i === 0 ? "6\u201330 Apr" : i === 12 ? "1\u20135 Apr" : MON[(i + 3) % 12];
+        return '<li class="' + (v ? "" : "nil") + '"><span>' + nm + '</span><i aria-hidden="true"><b style="width:' + (Math.max(0, v) / top * 100).toFixed(1) + '%"></b></i><span>' + gbp(v) + "</span></li>"; }).join("") + "</ul></details>";
+    }).join("");
+  }
+  function fillSelect(sel, header, width, chosen){
+    var h = "";
+    for (var i = 0; i < width; i++) h += '<option value="' + i + '"' + (i === chosen ? " selected" : "") + ">" + esc(header && header[i] ? header[i] : "Column " + (i + 1)) + "</option>";
+    sel.innerHTML = h;
+  }
+  function analyse(fromUser){
+    $("err1").textContent = "";
+    var text = $("sales").value;
+    if (!fromUser || !tbl || text !== tbl.text){
+      tbl = readTable(text); tbl.text = text;
+      var g = guessColumns(tbl);
+      if (!tbl.rows.length || g.dateCol < 0 || g.amtCol < 0){
+        $("cols").hidden = true; $("out").hidden = true;
+        $("err1").textContent = "No usable rows found. Each line needs a date such as 14/03/2026 and an amount such as 18.50.";
+        return;
+      }
+      fillSelect($("cdate"), tbl.header, tbl.width, g.dateCol);
+      fillSelect($("camt"), tbl.header, tbl.width, g.amtCol);
+    }
+    $("cols").hidden = false;
+    var dc = +$("cdate").value, ac = +$("camt").value;
+    if (dc === ac){ $("err1").textContent = "Pick different columns for the date and the amount."; $("out").hidden = true; return; }
+    var r = buildSales(tbl, dc, ac);
+    if (!r.rows.length){ $("err1").textContent = "No rows could be read with those columns. Try different columns."; $("out").hidden = true; return; }
+    var t = totalsByTaxYear(r.rows), keys = Object.keys(t).map(Number).sort(), A = allowances();
+    if (A === null){ $("err1").textContent = "Enter both allowance figures as pounds (0 or more)."; $("out").hidden = true; return; }
+    var html = '<table class="yr"><tr><th scope="col">Tax year</th><th class="n" scope="col">Sales</th><th class="n" scope="col">Total</th><th scope="col">Against the allowance</th></tr>' +
+      keys.map(function(k){ return "<tr><td>" + taxYearLabel(k) + " <span class='muted'>(6 Apr " + k + " to 5 Apr " + (k + 1) + ")</span></td><td class='n'>" + t[k].count +
+        "</td><td class='n'>" + gbp(t[k].total) + "</td><td>" + bar(t[k].total, allowFor(k, A)) + word(position(t[k].total, allowFor(k, A)), allowFor(k, A)) + gap(r.rows, k, t[k].total, allowFor(k, A)) + "</td></tr>"; }).join("") + "</table>";
+    var warn = "";
+    var dateStrings = tbl.rows.map(function(x){ return x[dc]; }).concat(r.skipped.map(function(s){ return s.split(" | ")[dc] || ""; }));
+    var hdrAmt = tbl.header ? (tbl.header[ac] || "") : "";
+    if (!tbl.header) warn += '<div class="note" style="margin-bottom:8px">Your data has no header line, so the columns were guessed. Check the preview below.</div>';
+    if (tbl.uneven) warn += '<div class="note" style="margin-bottom:8px"><b>' + tbl.uneven + ' row(s) have a different number of columns from the others</b>, for example an amount with a comma that is not in quotes. Their amounts may be wrong.</div>';
+    var dl = (guessColumns(tbl).dateLike || []);
+    if (dl.length > 1) warn += '<div class="note" style="margin-bottom:8px">More than one column looks like a date. Using "' + esc(tbl.header && tbl.header[dc] ? tbl.header[dc] : "column " + (dc + 1)) + '". Change it above if another date (for example a payout date) is the one you need.</div>';
+    if (/net|payout|after|earn|fee|postage|shipping|commission|charge/i.test(hdrAmt)) warn += '<div class="note" style="margin-bottom:8px">The amount column "' + esc(hdrAmt) + '" may be after fees or postage. Your income for the allowance may be higher than these totals.</div>';
+    if (looksMonthFirst(dateStrings)) warn += '<div class="note" style="margin-bottom:8px">Some dates look month first (for example 04/18/2026). This page reads day first, so those rows were skipped. Convert your dates to day/month/year and try again, or the totals will be too low.</div>';
+    else if (ambiguousDates(dateStrings)) warn += '<div class="note" style="margin-bottom:8px">Every date here could be read either way round. This page reads them day first (UK style): 03/04/2026 is 3 April. If your export is month first, the tax years will be wrong.</div>';
+    if (r.skipped.length) warn += '<div class="note" style="margin-bottom:8px"><b>' + r.skipped.length + ' row(s) could not be read and are NOT in the totals.</b> The totals will be too low unless you fix them. First few:' +
+      r.skipped.slice(0, 5).map(function(s){ return '<code class="sk">' + esc(s.slice(0, 120)) + "</code>"; }).join("") + "</div>";
+    var note = r.rows.length + " row(s) used. Date column: " + (tbl.header && tbl.header[dc] ? '"' + tbl.header[dc] + '"' : "column " + (dc + 1)) +
+      ". Amount column: " + (tbl.header && tbl.header[ac] ? '"' + tbl.header[ac] + '"' : "column " + (ac + 1)) + ". Totals are the amounts you entered, with no expenses taken off.";
+    var prev = '<p class="muted" style="margin-top:10px">Preview of the first rows as read:</p><table><tr><th scope="col">Date as written</th><th scope="col">Tax year</th><th class="n" scope="col">Amount</th></tr>' +
+      r.rows.slice(0, 3).map(function(x){ return "<tr><td>" + x.date.d + "/" + x.date.m + "/" + x.date.y + "</td><td>" + taxYearLabel(taxYearOf(x.date.y, x.date.m, x.date.d)) + '</td><td class="n">' + gbp(x.amount) + "</td></tr>"; }).join("") + "</table>";
+    lastRows = r.rows; $("copyl").hidden = false; show((exampleOn ? "Example (made-up figures): " : "") + "Your sales by UK tax year", html + months(r.rows, keys) + prev, note, warn, CONTEXT);
+    sortParcels(lastRows);
+  }
+  $("go1").onclick = function(){ exampleOn = exampleOn && $("sales").value.indexOf("date,amount\n20/03/2026") === 0; analyse(true); };
+  ["sales", "allow", "allow2", "qy", "qa", "qb", "qc", "qd", "qe"].forEach(function(id){
+    $(id).addEventListener("input", function(){ $("out").hidden = true; $("mach").hidden = true; $("st1").textContent = ""; $("st2").textContent = ""; });
+  });
+  var lastRows = [], runId = 0;
+  function sortParcels(rows){
+    var m = $("mach"), fl = $("floor"), id = ++runId, by = totalsByTaxYear(rows), years = Object.keys(by).map(Number).sort().slice(-3);
+    var older = Object.keys(by).length - years.length;
+    m.hidden = false; $("bins").innerHTML = years.map(function(y){ return '<div class="bin"><b>' + taxYearLabel(y) + '</b><span>' + by[y].count + '</span></div>'; }).join("");
+    Array.prototype.forEach.call(fl.querySelectorAll(".pc"), function(e){ e.remove(); });
+    var use = rows.filter(function(x){ return years.indexOf(taxYearOf(x.date.y, x.date.m, x.date.d)) > -1; }), step = Math.max(1, Math.ceil(use.length / 24));
+    var pick = use.filter(function(x, i){ return i % step === 0; });
+    $("mt").textContent = "Sorting " + rows.length + " sale" + (rows.length === 1 ? "" : "s") + " by date" + (step > 1 ? " (each parcel stands for about " + step + ")" : "") + (older ? ". Latest 3 tax years shown" : "");
+    var still = quiet || matchMedia("(prefers-reduced-motion:reduce)").matches, w = fl.clientWidth, bw = (w - 10 * (years.length - 1)) / years.length, n = years.map(function(){ return 0; });
+    var per = Math.max(1, Math.min(6, Math.floor((bw - 12) / 27))), last = null;
+    pick.forEach(function(x, i){
+      var k = years.indexOf(taxYearOf(x.date.y, x.date.m, x.date.d)), c = n[k]++, e = document.createElement("i");
+      if (c >= per * 2) return;
+      e.className = "pc"; e.style.setProperty("--c", ["#ff9d4d", "#ffc48f", "#e8541c"][i % 3]);
+      var tx = k * (bw + 10) + (bw - per * 27) / 2 + (c % per) * 27, ty = 126 - Math.floor(c / per) * 27, end = "translate(" + tx + "px," + ty + "px)";
+      e.style.transform = end; fl.appendChild(e);
+      if (!still && e.animate) last = e.animate([{transform: "translate(-40px,20px)", easing: "linear"}, {transform: "translate(" + tx + "px,20px)", offset: .68, easing: "cubic-bezier(.5,0,1,.6)"}, {transform: end, offset: .9}, {transform: "translate(" + tx + "px," + (ty - 8) + "px)", offset: .95}, {transform: end}], {duration: 1100, delay: i * Math.min(130, 1800 / pick.length), fill: "backwards"});
+    });
+    if (last){ m.classList.add("go"); var stop = function(){ if (id === runId) m.classList.remove("go"); }; last.onfinish = stop; setTimeout(stop, 4000);
+      $("out").animate([{transform: "translateY(-26px)"}, {transform: "none"}], {duration: 700, easing: "cubic-bezier(.2,.8,.3,1)"}); }
+  }
+  $("cdate").onchange = $("camt").onchange = function(){ analyse(true); };
+  $("ex1").onclick = function(){
+    $("sales").value = "date,amount\n20/03/2026,18.50\n04/04/2026,12.00\n05/04/2026,9.99\n06/04/2026,40.00\n18/09/2026,\"1,025.00\"\n02/02/2027,31.20\n";
+    $("err1").textContent = ""; $("st1").textContent = "Example rows filled in. They are made-up figures: replace them with your own."; exampleOn = true;
+  };
+  function clearExample(){ if (!exampleOn) return; $("sales").value = ""; exampleOn = false; tbl = null; $("out").hidden = true; $("mach").hidden = true; $("cols").hidden = true; $("st1").textContent = ""; }
+  $("mine").onclick = function(){ exampleOn = true; clearExample(); $("err1").textContent = ""; $("sales").focus(); };
+  $("sales").addEventListener("paste", clearExample);
+  $("tryit").onclick = function(){ tab(1); $("ex1").click(); analyse(true); };
+  $("pick").onclick = function(){ $("file").click(); };
+  $("file").onchange = function(e){
+    var f = e.target.files[0]; if (!f) return;
+    if (f.size > 2000000){ $("err1").textContent = "That file is over 2 MB, which is too large for this page. Split it into smaller files."; return; }
+    var rd = new FileReader();
+    rd.onload = function(){ $("sales").value = String(rd.result); $("err1").textContent = ""; tbl = null; exampleOn = false; analyse(false); };
+    rd.readAsText(f);
+  };
+
+  function years(){
+    var y = parseInt($("qy").value, 10); if (!y) return;
+    $("ya").textContent = y; $("yb").textContent = y; $("yc").textContent = y;
+    $("yd").textContent = y + 1; $("ye").textContent = y + 1;
+  }
+  $("qy").oninput = years; years();
+  $("go2").onclick = function(){
+    $("err2").textContent = "";
+    var y = parseInt($("qy").value, 10);
+    if (!y || y < 2020 || y > 2100){ $("err2").textContent = "Enter the tax year as a four-digit year, such as 2026."; $("out").hidden = true; return; }
+    var A = allowances();
+    if (A === null){ $("err2").textContent = "Enter both allowance figures as pounds (0 or more)."; $("out").hidden = true; return; }
+    var al = allowFor(y, A);
+    var ids = ["qa", "qb", "qc", "qd", "qe"], v = {}, keys = ["a", "b", "c", "d", "e"];
+    for (var i = 0; i < ids.length; i++){
+      var raw = $(ids[i]).value, x = raw === "" ? 0 : parseFloat(raw);
+      if ($(ids[i]).validity && $(ids[i]).validity.badInput){ $("err2").textContent = "One of the amounts is not a number. Type digits only, such as 1200.50."; $("out").hidden = true; return; }
+      if (!isFinite(x) || x < 0){ $("err2").textContent = "Enter amounts as positive numbers (leave blank for none)."; $("out").hidden = true; return; }
+      v[keys[i]] = x;
+    }
+    var q = quarterRange(v), s = rangeSummary(q, al);
+    var msg = "Compared with £" + al.toLocaleString("en-GB") + " for " + taxYearLabel(y) + ". " + (s === "atorbelow" ? "The total is at or below the figure you set, wherever the April sale dates fall."
+      : s === "above" ? "The total is above the figure you set, wherever the April sale dates fall."
+      : "Could be on either side of the allowance. Check the dates of your April sales in your platform's sales history to get an exact figure.");
+    var html = '<table><tr><th scope="col">Tax year ' + taxYearLabel(y) + '</th><th class="n" scope="col">Total</th></tr>' +
+      "<tr><td>Lowest it could be<br><span class='muted'>(nothing from the two April to June quarters falls inside)</span></td><td class='n'>" + gbp(q.low) + "</td></tr>" +
+      "<tr><td>If sales were spread evenly<br><span class='muted'>(an estimate, not a fact)</span></td><td class='n'>" + gbp(q.even) + "</td></tr>" +
+      "<tr><td>Highest it could be<br><span class='muted'>(all of both April to June quarters falls inside)</span></td><td class='n'>" + gbp(q.high) + "</td></tr></table>" +
+      '<p style="margin-top:10px"><b>' + msg + "</b></p>";
+    $("copyl").hidden = true; show("Range for your tax year", html, "The even-spread line assumes your sales were steady through each April to June quarter, so only the days on the right side of 6 April are counted. No expenses are taken off.", "", CONTEXT);
+  };
+  $("ex2").onclick = function(){
+    $("qa").value = 220; $("qb").value = 180; $("qc").value = 300; $("qd").value = 150; $("qe").value = 90;
+    $("err2").textContent = ""; $("st2").textContent = "Example figures filled in. They are made-up: replace them with your own.";
+  };
+  quiet = true; $("ex1").click(); analyse(true); quiet = false;
+  if ("IntersectionObserver" in window){ var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); if (exampleOn && !$("mach").hidden) sortParcels(lastRows); } }, {threshold: .6}); io.observe($("mach")); }
+})();
+</script>
+</body></html>
